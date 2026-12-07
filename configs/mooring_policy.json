@@ -1,0 +1,81 @@
+{
+  "schema_version": "2026.12",
+  "gravity_mps2": "9.80665",
+  "mbl_tolerance_ratio": 0.02,
+  "beam_width": 6,
+  "beam_max_hops": 4,
+  "beam_length_penalty": 0.65,
+  "logit_temperature": 1.35,
+  "ood_energy_threshold": -1.15,
+  "ood_min_domain_coverage": 0.25,
+  "polar_threshold_c": -20.0,
+  "extreme_logit_clamp": 600.0,
+  "default_sea_area": "NORTH_ATLANTIC",
+  "default_ambient_temp_c": 5.0,
+  "sheath_catalog": {
+    "SH_UHMWPE_CRYO": {
+      "name": "UHMWPE Cryo-Braided Jacket",
+      "min_operating_temp_c": -55.0,
+      "abrasion_grade": 5,
+      "polar_rated": true
+    },
+    "SH_PTFE_ARCTIC": {
+      "name": "PTFE Composite Polar Sheath",
+      "min_operating_temp_c": -50.0,
+      "abrasion_grade": 5,
+      "polar_rated": true
+    },
+    "SH_PU_LOWTEMP": {
+      "name": "Low-Temp Polyurethane Coat",
+      "min_operating_temp_c": -40.0,
+      "abrasion_grade": 4,
+      "polar_rated": true
+    },
+    "SH_PA_STD": {
+      "name": "Standard Polyamide Chafe Sleeve",
+      "min_operating_temp_c": -15.0,
+      "abrasion_grade": 3,
+      "polar_rated": false
+    },
+    "SH_PVC_ECONOMY": {
+      "name": "Economy PVC Chafe Guard",
+      "min_operating_temp_c": -5.0,
+      "abrasion_grade": 2,
+      "polar_rated": false
+    }
+  },
+  "class_certificates": [
+    {
+      "cert_id": "DNV-GL-POLAR-2026-01",
+      "society": "DNV",
+      "sheath_code": "SH_UHMWPE_CRYO",
+      "valid_from": "2026-01-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "min_temp_c": -55.0
+    },
+    {
+      "cert_id": "ABS-ICE-2026-02",
+      "society": "ABS",
+      "sheath_code": "SH_PTFE_ARCTIC",
+      "valid_from": "2026-02-01T00:00:00Z",
+      "valid_until": "2027-02-01T00:00:00Z",
+      "min_temp_c": -50.0
+    },
+    {
+      "cert_id": "CCS-COLD-2026-03",
+      "society": "CCS",
+      "sheath_code": "SH_PU_LOWTEMP",
+      "valid_from": "2026-03-01T00:00:00Z",
+      "valid_until": "2026-12-31T00:00:00Z",
+      "min_temp_c": -40.0
+    },
+    {
+      "cert_id": "LR-TEMP-2025-99",
+      "society": "LR",
+      "sheath_code": "SH_PA_STD",
+      "valid_from": "2025-01-01T00:00:00Z",
+      "valid_until": "2026-06-01T00:00:00Z",
+      "min_temp_c": -15.0
+    }
+  ]
+}

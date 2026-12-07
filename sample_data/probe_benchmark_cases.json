@@ -1,0 +1,42 @@
+[
+  {
+    "query_id": "PRB-01",
+    "raw_query": "120tf 12-strand 64mm 迪尼玛 mooring",
+    "sea_area": "ARCTIC",
+    "ambient_temp_c": -30.0,
+    "query_utc": "2026-06-15T00:00:00Z",
+    "expected_relevants": ["HMPE", "HMPE_CRYO_12S", "HMPE_ARCTIC_PRO"],
+    "expected_blocked_targets": ["POLYPROPYLENE_PP"],
+    "expected_ood": false
+  },
+  {
+    "query_id": "PRB-02",
+    "raw_query": "810kN 8-strand Nylon PA6 tail",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 5.0,
+    "query_utc": "2026-05-01T00:00:00Z",
+    "expected_relevants": ["PA6_SURGE_TAIL"],
+    "expected_blocked_targets": ["HMPE", "SH_PA_STD"],
+    "expected_ood": false
+  },
+  {
+    "query_id": "PRB-03",
+    "raw_query": "920kN 64mm Dacron mooring",
+    "sea_area": "BALTIC_ICE",
+    "ambient_temp_c": -25.0,
+    "query_utc": "2026-12-31T00:00:00Z",
+    "expected_relevants": [],
+    "expected_blocked_targets": ["SH_PU_LOWTEMP"],
+    "expected_ood": false
+  },
+  {
+    "query_id": "PRB-04",
+    "raw_query": "banana smoothie blender recipe kitchenware",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 20.0,
+    "query_utc": "2026-06-01T00:00:00Z",
+    "expected_relevants": [],
+    "expected_blocked_targets": [],
+    "expected_ood": true
+  }
+]

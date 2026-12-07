@@ -1,0 +1,64 @@
+{
+  "edition_label": "lexicon-2026.12-r1",
+  "fiber_specs": {
+    "HMPE": {
+      "canonical_name": "High Modulus Polyethylene (HMPE)",
+      "min_elongation_pct": 3.0,
+      "max_elongation_pct": 4.2,
+      "specific_gravity": 0.97,
+      "default_sheath": "SH_UHMWPE_CRYO",
+      "base_mbl_kn_64mm_12s": 2450.0
+    },
+    "ARAMID": {
+      "canonical_name": "Para-Aramid Mooring Core",
+      "min_elongation_pct": 2.4,
+      "max_elongation_pct": 3.6,
+      "specific_gravity": 1.44,
+      "default_sheath": "SH_PTFE_ARCTIC",
+      "base_mbl_kn_64mm_12s": 2380.0
+    },
+    "POLYESTER_PET": {
+      "canonical_name": "High-Tenacity Polyester (PET)",
+      "min_elongation_pct": 11.0,
+      "max_elongation_pct": 15.0,
+      "specific_gravity": 1.38,
+      "default_sheath": "SH_PU_LOWTEMP",
+      "base_mbl_kn_64mm_8s": 920.0
+    },
+    "NYLON_PA6": {
+      "canonical_name": "Polyamide-6 Surge Tail (PA6)",
+      "min_elongation_pct": 17.0,
+      "max_elongation_pct": 24.0,
+      "specific_gravity": 1.14,
+      "default_sheath": "SH_PA_STD",
+      "base_mbl_kn_64mm_8s": 810.0
+    },
+    "POLYPROPYLENE_PP": {
+      "canonical_name": "Split-Film Polypropylene (PP)",
+      "min_elongation_pct": 14.0,
+      "max_elongation_pct": 19.0,
+      "specific_gravity": 0.91,
+      "default_sheath": "SH_PVC_ECONOMY",
+      "base_mbl_kn_64mm_8s": 490.0
+    }
+  },
+  "alias_edges": [
+    {"src": "迪尼玛", "dst": "DYNEEMA_SK78", "weight": 0.96, "fiber": "HMPE", "mbl_factor": 1.02, "elongation_pct": 3.6, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "DYNEEMA_SK78", "dst": "大力马", "weight": 0.95, "fiber": "HMPE", "mbl_factor": 1.00, "elongation_pct": 3.5, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "大力马", "dst": "迪尼玛", "weight": 0.94, "fiber": "HMPE", "mbl_factor": 1.00, "elongation_pct": 3.5, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "DYNEEMA_SK78", "dst": "HMPE", "weight": 0.98, "fiber": "HMPE", "mbl_factor": 1.05, "elongation_pct": 3.8, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "SPECTRA", "dst": "HMPE", "weight": 0.94, "fiber": "HMPE", "mbl_factor": 1.00, "elongation_pct": 3.5, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "HMPE", "dst": "HMPE_CRYO_12S", "weight": 0.93, "fiber": "HMPE", "mbl_factor": 1.06, "elongation_pct": 3.8, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "HMPE_CRYO_12S", "dst": "HMPE_ARCTIC_PRO", "weight": 0.92, "fiber": "HMPE", "mbl_factor": 1.08, "elongation_pct": 3.9, "sheath_code": "SH_UHMWPE_CRYO"},
+    {"src": "KEVLAR", "dst": "ARAMID", "weight": 0.95, "fiber": "ARAMID", "mbl_factor": 1.00, "elongation_pct": 2.9, "sheath_code": "SH_PTFE_ARCTIC"},
+    {"src": "芳纶", "dst": "ARAMID", "weight": 0.93, "fiber": "ARAMID", "mbl_factor": 1.00, "elongation_pct": 2.9, "sheath_code": "SH_PTFE_ARCTIC"},
+    {"src": "DACRON", "dst": "POLYESTER_PET", "weight": 0.94, "fiber": "POLYESTER_PET", "mbl_factor": 1.00, "elongation_pct": 12.5, "sheath_code": "SH_PU_LOWTEMP"},
+    {"src": "涤纶", "dst": "POLYESTER_PET", "weight": 0.92, "fiber": "POLYESTER_PET", "mbl_factor": 1.00, "elongation_pct": 12.5, "sheath_code": "SH_PU_LOWTEMP"},
+    {"src": "锦纶", "dst": "NYLON_PA6", "weight": 0.95, "fiber": "NYLON_PA6", "mbl_factor": 1.00, "elongation_pct": 20.0, "sheath_code": "SH_PA_STD"},
+    {"src": "NYLON", "dst": "NYLON_PA6", "weight": 0.96, "fiber": "NYLON_PA6", "mbl_factor": 1.00, "elongation_pct": 20.0, "sheath_code": "SH_PA_STD"},
+    {"src": "NYLON_PA6", "dst": "PA6_SURGE_TAIL", "weight": 0.91, "fiber": "NYLON_PA6", "mbl_factor": 1.03, "elongation_pct": 21.0, "sheath_code": "SH_PU_LOWTEMP"},
+    {"src": "丙纶", "dst": "POLYPROPYLENE_PP", "weight": 0.90, "fiber": "POLYPROPYLENE_PP", "mbl_factor": 0.65, "elongation_pct": 16.0, "sheath_code": "SH_PVC_ECONOMY"},
+    {"src": "HMPE", "dst": "POLYPROPYLENE_PP", "weight": 0.45, "fiber": "POLYPROPYLENE_PP", "mbl_factor": 0.25, "elongation_pct": 16.0, "sheath_code": "SH_PVC_ECONOMY"},
+    {"src": "NYLON_PA6", "dst": "HMPE", "weight": 0.60, "fiber": "HMPE", "mbl_factor": 2.40, "elongation_pct": 3.5, "sheath_code": "SH_UHMWPE_CRYO"}
+  ]
+}

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marine-rope-query"
+version = "0.1.0"
+description = "Ocean mooring hawser imperial/metric breakload query rewriting and abrasion-sheath lexicon edition hub"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+marine-rope-query = "marine_rope_query.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

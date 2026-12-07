@@ -1,0 +1,37 @@
+[
+  {
+    "query_id": "DEG-001",
+    "query": "\ufeff⚓１２０\u200btf🔥 12股 64mm 大力\u200c马\u200d mooring",
+    "sea_area": "ARCTIC",
+    "ambient_temp_c": -32.0,
+    "query_utc": "2026-08-01T12:00:00Z"
+  },
+  {
+    "query_id": "DEG-002",
+    "query": "810kN 8-strand 锦纶 PA6 mooring tail",
+    "sea_area": "NORTHERN_SEA_ROUTE",
+    "ambient_temp_c": -30.0,
+    "query_utc": "2026-05-01T00:00:00Z"
+  },
+  {
+    "query_id": "DEG-003",
+    "query": "920kN 64mm Dacron mooring hawser",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": -10.0,
+    "query_utc": "2026-12-31T00:00:00Z"
+  },
+  {
+    "query_id": "DEG-004",
+    "query": "coffee machine espresso grinder stainless cup",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 18.0,
+    "query_utc": "2026-06-01T12:00:00Z"
+  },
+  {
+    "query_id": "DEG-005",
+    "query": "\u200b\u200c\ufeff\u2060",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 10.0,
+    "query_utc": "2026-06-01T12:00:00Z"
+  }
+]

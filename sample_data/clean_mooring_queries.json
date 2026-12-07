@@ -1,0 +1,30 @@
+[
+  {
+    "query_id": "CLN-001",
+    "query": "120tf 12-strand 64mm 迪尼玛 headline mooring hawser",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 4.0,
+    "query_utc": "2026-06-15T08:30:00Z"
+  },
+  {
+    "query_id": "CLN-002",
+    "query": "8-strand 2-1/2inch 90LT Nylon PA6 surge tail",
+    "sea_area": "NORTH_SEA",
+    "ambient_temp_c": -5.0,
+    "query_utc": "2026-05-10T14:00:00Z"
+  },
+  {
+    "query_id": "CLN-003",
+    "query": "850kN 8股 8circ Kevlar breast line",
+    "sea_area": "ARCTIC",
+    "ambient_temp_c": -35.0,
+    "query_utc": "2026-07-20T00:00:00Z"
+  },
+  {
+    "query_id": "CLN-004",
+    "query": "920kN 64mm Dacron polyester mooring spring",
+    "sea_area": "BALTIC_ICE",
+    "ambient_temp_c": -25.0,
+    "query_utc": "2026-04-12T10:15:00Z"
+  }
+]
