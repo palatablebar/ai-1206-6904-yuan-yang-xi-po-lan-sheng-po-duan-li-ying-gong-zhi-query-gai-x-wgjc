@@ -10,6 +10,8 @@ from typing import Any, Dict, Tuple
 from urllib.parse import parse_qs, urlparse
 
 from marine_rope_query.engine import MarineRopeQueryEngine
+from marine_rope_query.edition_review.audit import load_samples_from_dicts
+from marine_rope_query.edition_review.contracts import HandoverReviewRequest
 from marine_rope_query.rope_recall_probe.contracts import ProbeQueryCase
 
 ROUTES_CATALOG = (
@@ -22,6 +24,7 @@ ROUTES_CATALOG = (
     {"method": "POST", "path": "/api/lexicon/rollback", "summary": "Roll back lexicon edition and broadcast invalidation"},
     {"method": "POST", "path": "/api/receipts/export", "summary": "Atomically export audit receipts to JSON"},
     {"method": "POST", "path": "/api/probe/evaluate", "summary": "Run offline recall and block-rate probe"},
+    {"method": "POST", "path": "/api/review/handover-report", "summary": "Deadline-bounded pinned edition review report (换版复核报告)"},
 )
 
 
@@ -150,6 +153,44 @@ def dispatch(
         ]
         report = engine.evaluate_probe(cases, top_k=int(body.get("top_k", 5)))
         return HTTPStatus.OK, asdict(report)
+
+    if verb == "POST" and path == "/api/review/handover-report":
+        raw_rows = body.get("samples")
+        if raw_rows is None:
+            raw_rows = body.get("cases", [])
+        if isinstance(raw_rows, dict):
+            raw_rows = raw_rows.get("cases", [])
+        samples = load_samples_from_dicts(list(raw_rows))
+        request = HandoverReviewRequest(
+            samples=samples,
+            deadline_utc=body.get("deadline_utc") or body.get("deadline"),
+            time_budget_seconds=(
+                float(body["time_budget_seconds"]) if body.get("time_budget_seconds") is not None else None
+            ),
+            now_utc=body.get("now_utc") or body.get("now"),
+            baseline_version=body.get("baseline_version"),
+            candidate_version=body.get("candidate_version"),
+            candidate_rules=body.get("candidate_rules"),
+            candidate_label=body.get("candidate_label"),
+            top_k=int(body.get("top_k", 5)),
+            degradation_tolerance=float(body.get("degradation_tolerance", body.get("recall_tolerance", 0.0))),
+            major_degradation_threshold=float(body.get("major_degradation_threshold", 0.10)),
+            estimated_candidate_rerun_seconds=(
+                float(body["estimated_candidate_rerun_seconds"])
+                if body.get("estimated_candidate_rerun_seconds") is not None
+                else body.get("estimated_rerun_seconds")
+            ),
+            seconds_per_order=float(body.get("seconds_per_order", body.get("seconds_per_case", 0.0)) or 0.0),
+            safety_margin_seconds=float(body.get("safety_margin_seconds", 0.0) or 0.0),
+            impact_screen_max_orders=(
+                int(body["impact_screen_max_orders"])
+                if body.get("impact_screen_max_orders") is not None
+                else int(body.get("screen_max_orders", 3))
+            ),
+            report_id=body.get("report_id"),
+        )
+        review = engine.run_edition_review(request)
+        return HTTPStatus.OK, review.to_json_dict()
 
     return HTTPStatus.NOT_FOUND, {"error": "NOT_FOUND", "path": path}
 

@@ -13,6 +13,11 @@ from typing import Any, Dict, Iterable, List, Sequence
 from marine_rope_query.breakload_unit_norm.service import BreakloadUnitNormService
 from marine_rope_query.cryo_sheath_gate.contracts import ClassCertificate, SheathSpec
 from marine_rope_query.cryo_sheath_gate.service import CryoSheathGateService
+from marine_rope_query.edition_review.contracts import (
+    EditionReviewReport,
+    HandoverReviewRequest,
+)
+from marine_rope_query.edition_review.service import EditionReviewService
 from marine_rope_query.fiber_alias_tree.contracts import AliasEdge
 from marine_rope_query.fiber_alias_tree.service import FiberAliasTreeService
 from marine_rope_query.hawser_receipt_log.contracts import ExportResult, HawserDecisionReceipt
@@ -89,6 +94,7 @@ class MarineRopeQueryEngine:
         )
         self.receipt_log = HawserReceiptLogService(self.store, active.config_hash)
         self.probe = RopeRecallProbeService()
+        self.review = EditionReviewService(hub=self.hub, policy=self._policy, probe=self.probe)
 
         self.hub.bind_downstream(self.fiber_tree, self.cryo_gate, self.receipt_log)
 
@@ -293,3 +299,11 @@ class MarineRopeQueryEngine:
             )
 
         return self.probe.evaluate_benchmark(cases, run_case, top_k=top_k)
+
+    def run_edition_review(self, request: HandoverReviewRequest) -> EditionReviewReport:
+        """Produce the deadline-bounded, version-pinned shift-handover review report."""
+        return self.review.run_review(request)
+
+    def generate_edition_review_report(self, request: HandoverReviewRequest) -> EditionReviewReport:
+        """Alias of :meth:`run_edition_review` for callers preferring verb phrasing."""
+        return self.review.generate_review_report(request)

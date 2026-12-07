@@ -55,3 +55,16 @@
 | `OOD_REJECTED` | `mooring_rank_cal` | 自由能或领域覆盖度超限触发拒识 |
 | `STALE_VERSION_CONFLICT` | `rope_lexicon_hub` | 乐观锁版本号过期拒绝覆盖 |
 | `DEGRADED_EMPTY_HITS` | `rope_recall_probe` | 评测查询无正例或无召回命中 |
+
+## 8. 交班时限换版复核报告（`edition_review`）
+- **选版决策矩阵**（纯函数 `decide_delivery`，时钟与耗时均可注入）：
+  - 设剩余时间 `R`、新版全量重跑预估耗时 `C`、安全余量 `M`；当 `R >= C + M` 判定重跑可行。
+  - 可行且候选版相对基线版 macro Recall 差值 `Δ >= -tolerance`：交付候选（新版）报告，决策码 `DELIVER_CANDIDATE_FULL_RERUN`，结论 `NEW_EDITION_ACCEPTED`。
+  - 可行但 `Δ < -tolerance`（`Δ <= -major_threshold` 为 `MAJOR_DEGRADATION`，否则 `MINOR_DEGRADATION`）：仍交付候选版全量报告以如实记录退化，决策码 `DELIVER_CANDIDATE_WITH_REGRESSION`，结论 `NEW_EDITION_RECALL_REGRESSION`，建议 `HOLD_OR_ROLLBACK_CANDIDATE`。
+  - 不可行且影响筛查/提示显示退化：交付基线（旧版）固定快照正式指标，决策码 `DELIVER_BASELINE_WITH_DEGRADATION_ALERT`，附 `DEGRADATION_SCREEN_ONLY_FULL_RERUN_PENDING` 告警。
+  - 不可行且影响无退化/未知：交付基线报告，决策码 `DELIVER_BASELINE_TIME_BUDGET`，建议交班后补跑新版全量复核。
+- **词典快照隔离不变式**：报告开始时按版本号读取 `EditionRecord` 并深拷贝 `rules_payload` 形成 `PinnedEdition(version, edition_label, config_hash, ...)`；每个评测块由私有 `PinnedQueryPipeline`（独立 `FiberAliasTreeService`/`CryoSheathGateService` 等）执行，不绑定 hub、不接收 `reload_*`/失效广播。逐单 `CaseRunRecord.config_hash` 必须全部等于该块 pinned hash，否则 `dictionary_consistent=false`、`mixed_edition_detected=true`。同一份报告的正式指标只取自一个交付版本；基线/候选比较块各自独立钉版，禁止跨版合并指标。
+- **同单标签一致性**：样本按 `order_id`（兼容 `inquiry_id`/`inquiry_order_id`/`order_no`/`ticket_id`，缺省回退 `query_id`）归组；标签签名 = 归一化（大写、去空、集合无序）后的 `expected_relevants + expected_blocked_targets + expected_ood`。同组出现多于一种签名时，整单进入 `label_audit.excluded_orders`（原因码 `INCONSISTENT_LABELS`），其任何样本都不进入正式指标；签名一致的多行折叠为一张规范用例（取最早行），该单在指标中恰计一次。
+- **版本溯源与历史标记**：报告顶层与每个评测块均携带 `EditionResultMark`（版本、标签、hash、钉版时状态、出报告时回读状态）。出报告时版本库状态为 `ACTIVE` → `CURRENT_RESULT`；为 `SUPERSEDED`/`ROLLED_BACK` 或版本缺失 → `HISTORICAL_RESULT`（`historical=true`）；未落库的暂存规则 → `STAGED_RESULT`。报告同时记录 `online_active_at_report`，表示线上检索在出报告时刻照常切换到的活动版本。
+- **报告 schema**：`report_schema = marine_rope_query.edition_review_report/v1`，JSON 可序列化（非有限剩余时间以 `null` 表示），可经 `atomic_write_json` 同目录临时文件 + `os.replace` 原子落盘。
+- **并发模型**：复核为离线只读 + 私有计算，不持有写事务、不修改线上 `lexicon_state`；线上 `publish_edition`/`rollback_edition` 的 `BEGIN IMMEDIATE` 换版与缓存广播与复核并发执行互不阻塞正确性（SQLite WAL + `busy_timeout`）。

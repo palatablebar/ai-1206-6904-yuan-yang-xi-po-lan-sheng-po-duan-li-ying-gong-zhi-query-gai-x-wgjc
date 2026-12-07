@@ -1,0 +1,112 @@
+[
+  {
+    "order_id": "ORD-HMPE-01",
+    "query_id": "REV-001",
+    "raw_query": "120tf 12-strand 64mm 迪尼玛 mooring",
+    "sea_area": "ARCTIC",
+    "ambient_temp_c": -30.0,
+    "query_utc": "2026-06-15T00:00:00Z",
+    "expected_relevants": ["HMPE", "HMPE_CRYO_12S", "HMPE_ARCTIC_PRO"],
+    "expected_blocked_targets": ["POLYPROPYLENE_PP"],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-PA6-02",
+    "query_id": "REV-002",
+    "raw_query": "810kN 8-strand Nylon PA6 surge tail",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 5.0,
+    "query_utc": "2026-05-10T14:00:00Z",
+    "expected_relevants": ["PA6_SURGE_TAIL"],
+    "expected_blocked_targets": ["HMPE"],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-DAC-POS-03",
+    "query_id": "REV-003",
+    "raw_query": "920kN 64mm Dacron polyester mooring spring",
+    "sea_area": "BALTIC_ICE",
+    "ambient_temp_c": -25.0,
+    "query_utc": "2026-04-12T10:15:00Z",
+    "expected_relevants": ["POLYESTER_PET"],
+    "expected_blocked_targets": [],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-DAC-CERT-04",
+    "query_id": "REV-004",
+    "raw_query": "920kN 64mm Dacron mooring",
+    "sea_area": "BALTIC_ICE",
+    "ambient_temp_c": -25.0,
+    "query_utc": "2026-12-31T00:00:00Z",
+    "expected_relevants": [],
+    "expected_blocked_targets": ["SH_PU_LOWTEMP"],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-OOD-05",
+    "query_id": "REV-005",
+    "raw_query": "banana smoothie blender recipe kitchenware",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 20.0,
+    "query_utc": "2026-06-01T00:00:00Z",
+    "expected_relevants": [],
+    "expected_blocked_targets": [],
+    "expected_ood": true
+  },
+  {
+    "order_id": "ORD-KEVLAR-06",
+    "query_id": "REV-006",
+    "raw_query": "850kN 8股 8circ Kevlar breast line",
+    "sea_area": "ARCTIC",
+    "ambient_temp_c": -35.0,
+    "query_utc": "2026-07-20T00:00:00Z",
+    "expected_relevants": ["ARAMID"],
+    "expected_blocked_targets": [],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-CONFLICT-07",
+    "query_id": "REV-007A",
+    "raw_query": "120tf 64mm 迪尼玛 mooring",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 4.0,
+    "query_utc": "2026-06-15T08:30:00Z",
+    "expected_relevants": ["HMPE"],
+    "expected_blocked_targets": [],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-CONFLICT-07",
+    "query_id": "REV-007B",
+    "raw_query": "120tf 64mm 迪尼玛 mooring",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 4.0,
+    "query_utc": "2026-06-15T08:30:00Z",
+    "expected_relevants": ["POLYPROPYLENE_PP"],
+    "expected_blocked_targets": ["SH_PVC_ECONOMY"],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-DUP-08",
+    "query_id": "REV-008A",
+    "raw_query": "120tf 12-strand 64mm 迪尼玛 headline mooring hawser",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 4.0,
+    "query_utc": "2026-06-15T08:30:00Z",
+    "expected_relevants": ["HMPE", "HMPE_CRYO_12S", "HMPE_ARCTIC_PRO"],
+    "expected_blocked_targets": ["POLYPROPYLENE_PP"],
+    "expected_ood": false
+  },
+  {
+    "order_id": "ORD-DUP-08",
+    "query_id": "REV-008B",
+    "raw_query": "120tf 12股 64mm 大力马 系泊缆",
+    "sea_area": "NORTH_ATLANTIC",
+    "ambient_temp_c": 4.0,
+    "query_utc": "2026-06-15T08:30:00Z",
+    "expected_relevants": ["HMPE", "HMPE_CRYO_12S", "HMPE_ARCTIC_PRO"],
+    "expected_blocked_targets": ["POLYPROPYLENE_PP"],
+    "expected_ood": false
+  }
+]

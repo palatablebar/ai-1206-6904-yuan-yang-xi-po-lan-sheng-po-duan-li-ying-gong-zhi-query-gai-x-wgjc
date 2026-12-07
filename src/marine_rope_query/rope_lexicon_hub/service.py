@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import sqlite3
 from typing import Any, Dict, Iterable, List, Tuple
 
 from marine_rope_query.cryo_sheath_gate.contracts import ClassCertificate, SheathSpec
@@ -255,6 +256,21 @@ class RopeLexiconHubService:
             ).fetchone()
         if row is None:
             raise RuntimeError("Lexicon store has not been bootstrapped")
+        return self._edition_row_to_record(row)
+
+    def get_edition(self, version: int) -> EditionRecord:
+        """Return the persisted EditionRecord for an arbitrary monotonic version."""
+        with self._store.read_session() as conn:
+            row = conn.execute(
+                "SELECT * FROM lexicon_editions WHERE version = ?",
+                (int(version),),
+            ).fetchone()
+        if row is None:
+            raise KeyError(f"Edition version {version} does not exist")
+        return self._edition_row_to_record(row)
+
+    @staticmethod
+    def _edition_row_to_record(row: sqlite3.Row) -> EditionRecord:
         return EditionRecord(
             version=int(row["version"]),
             edition_label=str(row["edition_label"]),

@@ -16,6 +16,7 @@
 | `rope_lexicon_hub` | 耐磨词典换版/回滚、SQLite `BEGIN IMMEDIATE` 锁与缓存失效广播 | `RopeLexiconHubService.publish_edition` | `src/marine_rope_query/rope_lexicon_hub/service.py` | `tests/test_rope_lexicon_hub.py` |
 | `hawser_receipt_log` | 改写树与阻断凭证持久化台账及原子临时文件替换导出 | `HawserReceiptLogService.record_and_export` | `src/marine_rope_query/hawser_receipt_log/service.py` | `tests/test_hawser_receipt_log.py` |
 | `rope_recall_probe` | 离线检索改写命中率与错代阻断率评测探针 | `RopeRecallProbeService.evaluate_benchmark` | `src/marine_rope_query/rope_recall_probe/service.py` | `tests/test_rope_recall_probe.py` |
+| `edition_review` | 交班时限内换版复核报告：新规影响×剩余时间选版、词典快照隔离、同单标签一致性审计、停用版本历史标记 | `EditionReviewService.run_review` / `decide_delivery` / CLI `review` / `POST /api/review/handover-report` | `src/marine_rope_query/edition_review/service.py` | `tests/test_edition_review.py` |
 
 ## 3. 关键边界条件与防错设计
 | 边界场景 | 潜在风险 | 本项目设计策略 | 代码实现 | 验证测试 |
@@ -27,6 +28,7 @@
 | 极端分数尺度与分布外无关查询 | 指数溢出产生 `NaN/Inf` 或对 OOD 给出高置信误判 | 先减去局部最大 Logit 再求指数，结合 Helmholtz 自由能阈值触发拒识 | `src/marine_rope_query/mooring_rank_cal/service.py` | `tests/test_mooring_rank_cal.py::TestMooringRankCal::test_extreme_logits_and_ood_rejection` |
 | 词典并发换版与陈旧缓存复用 | 过期版本号覆盖新版或下游仍沿用旧版改写缓存 | SQLite `BEGIN IMMEDIATE` 校验单调版本号，换版后计算新 `config_hash` 并广播失效下游三模块缓存 | `src/marine_rope_query/rope_lexicon_hub/service.py` | `tests/test_rope_lexicon_hub.py::TestRopeLexiconHub::test_optimistic_lock_and_invalidation_broadcast` |
 | 离线评测零正例或零命中查询 | 计算 Recall/MRR/NDCG 时发生 `0/0` 除零异常 | 显式计数空正例与零命中样本，按约定安全语义返回诊断状态码 | `src/marine_rope_query/rope_recall_probe/service.py` | `tests/test_rope_recall_probe.py::TestRopeRecallProbe::test_zero_positive_and_zero_hit_boundary` |
+| 交班时限内换版复核与线上并发换版 | 沿用旧版漏报新规退化、全量重跑赶不上交班；并发下一份报告混用两版词典；同单多样本标签冲突 | 纯函数决策矩阵按剩余时间与 Recall 影响选版；按版本钉住不可变快照并用私有流水线评测、逐单校验 hash；同单标签不一致整单剔除；出报告时回读版本状态，停用版本标 `HISTORICAL_RESULT` | `src/marine_rope_query/edition_review/{policy,service,pinned_pipeline,audit,impact}.py` | `tests/test_edition_review.py::TestEditionReviewEndToEnd::test_concurrent_online_publish_does_not_mix_dictionaries` |
 
 ## 4. 核心一致性与工程不变式
 - **版本单调与传播一致性**：`rope_lexicon_hub` 每次发布或回滚均严格递增整型版本号并重算 SHA-256 `config_hash`，随后同步刷新 `fiber_alias_tree`、`cryo_sheath_gate` 与 `hawser_receipt_log` 的有效指纹，杜绝跨代缓存错配。
